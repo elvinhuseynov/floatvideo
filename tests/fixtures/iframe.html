@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video inside iframes</title>
+    <link rel="stylesheet" href="fixture.css" />
+    <script src="fixture.js"></script>
+  </head>
+  <body>
+    <nav><a href="index.html">← fixtures</a></nav>
+    <h1>Video inside iframes</h1>
+    <p>
+      Left: same-origin iframe. Right: cross-origin iframe (<code>localhost</code> vs
+      <code>127.0.0.1</code>). The cross-origin one only works when FloatVideo has access to that
+      origin too.
+    </p>
+    <div class="grid">
+      <iframe id="same" src="frame-child.html" width="600" height="360" style="border: 0"></iframe>
+      <iframe id="cross" width="600" height="360" style="border: 0"></iframe>
+    </div>
+    <script>
+      const other = location.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+      document.getElementById('cross').src =
+        `${location.protocol}//${other}:${location.port}/frame-child.html`;
+    </script>
+  </body>
+</html>

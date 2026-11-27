@@ -1,0 +1,62 @@
+body {
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #f4f4f7;
+  color: #16161c;
+}
+h1 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+p {
+  margin: 0 0 16px;
+  color: #555;
+}
+video {
+  display: block;
+  background: #000;
+  border-radius: 8px;
+}
+.player {
+  position: relative;
+  width: 960px;
+  max-width: 100%;
+}
+.player video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+/* A fake controls layer above the video, like many real players. */
+.player .layer {
+  position: absolute;
+  inset: 0;
+}
+.player .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+nav a {
+  margin-right: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121216;
+    color: #eee;
+  }
+  p {
+    color: #aaa;
+  }
+}

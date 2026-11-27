@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hidden video</title>
+    <link rel="stylesheet" href="fixture.css" />
+    <script src="fixture.js"></script>
+  </head>
+  <body>
+    <nav><a href="index.html">← fixtures</a></nav>
+    <h1>Hidden video</h1>
+    <p>
+      The first video is <code>display:none</code>, the second is <code>visibility:hidden</code>.
+      Only the third should be chosen.
+    </p>
+    <video id="none" data-fixture data-label="none" style="display: none; width: 640px"></video>
+    <video
+      id="invisible"
+      data-fixture
+      data-label="invisible"
+      style="visibility: hidden; width: 640px"
+    ></video>
+    <video
+      id="visible"
+      data-fixture
+      data-label="visible"
+      controls
+      loop
+      style="width: 640px"
+    ></video>
+  </body>
+</html>

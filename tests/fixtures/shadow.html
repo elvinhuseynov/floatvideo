@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Open Shadow DOM</title>
+    <link rel="stylesheet" href="fixture.css" />
+    <script src="fixture.js"></script>
+  </head>
+  <body>
+    <nav><a href="index.html">← fixtures</a></nav>
+    <h1>Open Shadow DOM</h1>
+    <p>The video lives inside an open shadow root of a custom element.</p>
+    <fixture-player id="host"></fixture-player>
+    <script>
+      customElements.define(
+        'fixture-player',
+        class extends HTMLElement {
+          connectedCallback() {
+            const root = this.attachShadow({ mode: 'open' });
+            const style = document.createElement('style');
+            style.textContent =
+              ':host{display:block;width:800px;position:relative} video{width:100%;display:block;border-radius:8px;background:#000} .chrome{position:absolute;inset:0}';
+            const v = fvFixture.makeVideo({ label: 'shadow' });
+            v.id = 'shadow-video';
+            const chrome = document.createElement('div');
+            chrome.className = 'chrome';
+            root.append(style, v, chrome);
+          }
+        },
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Simulated SPA navigation</title>
+    <link rel="stylesheet" href="fixture.css" />
+    <script src="fixture.js"></script>
+  </head>
+  <body>
+    <nav><a href="index.html">← fixtures</a></nav>
+    <h1>Simulated SPA navigation</h1>
+    <p>
+      Links change the URL with <code>history.pushState</code> and swap page content, like YouTube.
+      Odd pages reuse the same video element (moved), even pages create a new one.
+    </p>
+    <nav id="links">
+      <a href="#" data-page="1">Page 1</a><a href="#" data-page="2">Page 2</a
+      ><a href="#" data-page="3">Page 3</a>
+    </nav>
+    <main id="app" style="margin-top: 16px"></main>
+    <script>
+      const app = document.getElementById('app');
+      const shared = fvFixture.makeVideo({ label: 'shared' });
+      shared.id = 'shared';
+      function render(page) {
+        const wrap = document.createElement('div');
+        wrap.className = 'player';
+        wrap.innerHTML = '<h2>Page ' + page + '</h2>';
+        const v = page % 2 ? shared : fvFixture.makeVideo({ label: 'page ' + page });
+        wrap.append(v);
+        app.replaceChildren(wrap);
+        document.dispatchEvent(new Event('spa-navigated'));
+      }
+      document.getElementById('links').addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-page]');
+        if (!a) return;
+        e.preventDefault();
+        history.pushState({ page: a.dataset.page }, '', '?page=' + a.dataset.page);
+        render(Number(a.dataset.page));
+      });
+      window.addEventListener('popstate', (e) => render(Number((e.state && e.state.page) || 1)));
+      render(1);
+    </script>
+  </body>
+</html>
