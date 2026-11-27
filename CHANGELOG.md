@@ -4,6 +4,23 @@ All notable changes are listed here. The format follows Keep a Changelog, and th
 
 ## [Unreleased]
 
+### Added
+
+- Store listing copy, permission justifications and privacy answers (docs/STORE_LISTING.md).
+- Store screenshots and promo tile generated from a self-made demo page (`pnpm store:screenshots`, `pnpm icons`).
+- Performance check script (`pnpm perf`).
+- Clear messages when Chrome's site-access prompt is declined or fails, and when a pop-out fails.
+
+### Changed
+
+- Minimum Chrome version is now 119 (needed for the content-script registration options used).
+- Icons: the 128 px icon now has the 16 px padding the Chrome Web Store asks for.
+- Build output moved from `.output/` to `dist/` (macOS file pickers hide dot-folders).
+
+### Fixed
+
+- The popup could ask for site access that was already granted, when access had been granted with an exact scheme (for example `http://`).
+
 ## [0.1.0] - 2026-11-27 (development build, not published)
 
 ### Added

@@ -38,6 +38,27 @@ The `e2e` build (`wxt build --mode e2e`) is identical to production except that 
 
 To try the fixtures in your own Chrome, grant FloatVideo access to `127.0.0.1` with the popup's "Allow hover button on this site", or use the popup and shortcut without granting access.
 
+## Performance check
+
+`pnpm perf` runs the same scripted session in Playwright Chromium with and without FloatVideo:
+
+- 200 in-page (`pushState`) navigations on `spa.html`, hovering the video after each;
+- 600 pointer moves over a playing video.
+
+It compares JS heap, DOM nodes and event listeners after garbage collection, and page script time.
+
+Result on 2026-11-27 (macOS, Apple silicon, headless Chromium):
+
+| Measure                           | With FloatVideo          | Without  |
+| --------------------------------- | ------------------------ | -------- |
+| Heap growth after 200 navigations | +0.23 MB                 | +0.19 MB |
+| DOM node growth                   | +164                     | +164     |
+| Event listener growth             | +1                       | +1       |
+| Overlay hosts (start → end)       | 1 → 1                    | —        |
+| Script time for 600 pointer moves | 69 ms (≈0.1 ms per move) | 5 ms     |
+
+No leak was detected. A long real-world YouTube session is still covered by manual test F.
+
 ## Manual test plan (macOS first)
 
 Build with `pnpm build`, then load `dist/chrome-mv3` unpacked (see README). Record results in COMPATIBILITY.md.

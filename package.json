@@ -18,7 +18,10 @@
     "fixtures": "node scripts/serve-fixtures.mjs",
     "media:generate": "node scripts/generate-test-media.mjs",
     "verify": "bash scripts/verify.sh",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "icons": "node scripts/generate-icons.mjs",
+    "store:screenshots": "wxt build && wxt build --mode screenshots && node scripts/store-screenshots.mjs",
+    "perf": "wxt build --mode e2e && node scripts/perf-check.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -30,7 +33,6 @@
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@wxt-dev/auto-icons": "^2.0.0",
     "@wxt-dev/module-react": "^1.2.2",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
@@ -38,6 +40,7 @@
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.1",
+    "sharp": "0.35.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",

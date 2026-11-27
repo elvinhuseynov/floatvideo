@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sunset Lake · Demo video</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          15px/1.5 system-ui,
+          -apple-system,
+          sans-serif;
+        background: #0f0f13;
+        color: #e8e8ee;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 56px;
+        padding: 0 24px;
+        border-bottom: 1px solid #22222b;
+      }
+      header .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #3aa0ff, #36d1a0);
+      }
+      header .search {
+        margin-left: 120px;
+        width: 420px;
+        height: 34px;
+        border-radius: 18px;
+        background: #1b1b22;
+        border: 1px solid #2a2a33;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 880px 300px;
+        gap: 24px;
+        padding: 20px 24px;
+      }
+      video {
+        display: block;
+        width: 880px;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        background: #000;
+      }
+      h1 {
+        margin: 14px 0 4px;
+        font-size: 20px;
+      }
+      .meta {
+        color: #9a9aa8;
+      }
+      .card {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .thumb {
+        flex: none;
+        width: 130px;
+        height: 74px;
+        border-radius: 8px;
+      }
+      .line {
+        height: 10px;
+        margin: 6px 0;
+        border-radius: 5px;
+        background: #26262f;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"></div>
+      <strong>Demo Videos</strong>
+      <div class="search"></div>
+    </header>
+    <main>
+      <section>
+        <video id="main" muted playsinline></video>
+        <h1>Sunset over the lake (demo)</h1>
+        <div class="meta">Self-made animation for FloatVideo screenshots</div>
+      </section>
+      <aside id="side"></aside>
+    </main>
+    <script>
+      // Animated landscape drawn on a canvas and streamed into the <video>.
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      const start = performance.now();
+      function draw() {
+        const t = (performance.now() - start) / 1000;
+        const sky = ctx.createLinearGradient(0, 0, 0, 720);
+        sky.addColorStop(0, '#2b1e5c');
+        sky.addColorStop(0.55, '#f2785c');
+        sky.addColorStop(1, '#ffc56e');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 1280, 720);
+        ctx.fillStyle = 'rgba(255, 236, 190, 0.95)';
+        ctx.beginPath();
+        ctx.arc(820, 400 + Math.sin(t / 3) * 6, 90, 0, Math.PI * 2);
+        ctx.fill();
+        const ridge = (color, base, amp, freq, phase) => {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, 720);
+          for (let x = 0; x <= 1280; x += 10) {
+            ctx.lineTo(
+              x,
+              base + Math.sin(x * freq + phase) * amp + Math.sin(x * freq * 2.3) * amp * 0.4,
+            );
+          }
+          ctx.lineTo(1280, 720);
+          ctx.fill();
+        };
+        ridge('#6b3a6e', 470, 40, 0.006, 0.5);
+        ridge('#3f2552', 520, 30, 0.009, 2);
+        ctx.fillStyle = '#2a1a40';
+        ctx.fillRect(0, 580, 1280, 140);
+        for (let i = 0; i < 8; i++) {
+          ctx.fillStyle = 'rgba(255, 210, 150, 0.35)';
+          ctx.fillRect(760 + Math.sin(t * 2 + i) * 20, 600 + i * 14, 120 - i * 10, 3);
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+      const video = document.getElementById('main');
+      video.srcObject = canvas.captureStream(30);
+      video.play();
+
+      const side = document.getElementById('side');
+      const hues = [200, 160, 20, 280, 340];
+      for (const h of hues) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+        thumb.style.background = `linear-gradient(135deg, hsl(${h} 60% 45%), hsl(${h + 40} 60% 30%))`;
+        const text = document.createElement('div');
+        text.style.flex = '1';
+        text.innerHTML =
+          '<div class="line" style="width:90%"></div><div class="line" style="width:60%"></div>';
+        card.append(thumb, text);
+        side.append(card);
+      }
+    </script>
+  </body>
+</html>

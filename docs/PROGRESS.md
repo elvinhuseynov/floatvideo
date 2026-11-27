@@ -30,3 +30,32 @@
 ### Next
 
 - After your manual test: fix regressions, then Milestone 3 (enhanced player) once approved.
+
+## 2026-11-27 (later) · Smoke test in real Chrome, release prep (Milestone 6) started
+
+### Verified in the owner's Chrome 158 on macOS (YouTube)
+
+- Hover button appears on fresh page loads once site access is granted; positioned top center, including theater mode.
+- Pop-out and return via the button; playback continues. In-page navigation keeps a single button and pop-out keeps working.
+- When switching videos while one is floating, the floating window keeps playing the new video (YouTube reuses the element), and the button shows "Return video to page".
+- The floating window does not appear over macOS full-screen apps (OS/Chrome limitation). If it seems missing, it may be on another Space or display: Mission Control (Control-↑) shows it.
+
+### Fixed
+
+- Silent failures: the settings page now reports declined or failed access prompts, and pop-out failures show a message and log a `[FloatVideo]` line.
+- The popup offered access a site already had (when an exact-scheme pattern was granted).
+- `minimum_chrome_version` raised to 119 (required by the content-script registration options).
+
+### Release prep done
+
+- Store listing, permission justifications and privacy answers: docs/STORE_LISTING.md.
+- Store-compliant icons, four store screenshots and the small promo tile (`pnpm icons`, `pnpm store:screenshots`).
+- Permission audit: `storage`, `activeTab`, `scripting`, optional `*://*/*` only. No remote code, `eval` or network calls in the package.
+- Performance check (`pnpm perf`): no leaks over 200 navigations; about 0.1 ms of script per hover move.
+- Release ZIP: `dist/floatvideo-0.1.0-chrome.zip` (15 files, about 104 KB).
+
+### Open (owner)
+
+- Manual checks: popup button, YouTube home-page previews, other sites. (⌥⇧P confirmed working by the owner.)
+- Public privacy-policy URL; optional donation URL; screenshot 5 (floating window); developer account and submission.
+- Decided: keep the current icon (it meets the store's image guidelines); contact email set.

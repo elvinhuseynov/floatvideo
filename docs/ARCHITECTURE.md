@@ -87,7 +87,7 @@ Adapters are added in `SiteAdapterRegistry.ts`.
 - `tabActions` serves the popup and the keyboard shortcut. It probes every frame, injects the agent into frames that lack it, picks the frame to act on (the floating one, else the best-scoring one, else the top frame) and toggles there.
 - **User activation.** Chrome only opens PiP from a user gesture.
   - Clicking the hover button is a gesture in the page itself.
-  - For the popup and the shortcut, a gesture in the extension carries through `scripting.executeScript`. Browser tests show this for an extension-context gesture. Real popup clicks and keyboard commands still need confirming by hand: see TESTING.md.
+  - For the popup and the shortcut, a gesture in the extension carries through `scripting.executeScript`. Browser tests show this for an extension-context gesture. The real keyboard shortcut was confirmed by hand in Chrome 158 on macOS (2026-11-27); a real popup click still needs confirming (TESTING.md).
   - If Chrome still refuses, the agent shows an in-page "Click to pop out video" prompt. The user's click on it is a real gesture. Nothing is ever simulated.
 
 ### Overlay (`src/components/overlay`)

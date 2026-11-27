@@ -2,6 +2,32 @@
 
 Newest first. Each entry gives the decision, why it was made, and what follows from it.
 
+## D-016 · Store screenshots come from the real UI on a self-made demo page (2026-11-27)
+
+**Decision.** `scripts/store-screenshots.mjs` captures the real hover button, popup and settings pages. The demo page uses a canvas animation and is served under the reserved domain `demo.floatvideo.example`, through a `screenshots` build mode that pre-grants only that domain. For the popup shot, the popup is pointed at the demo tab so it shows that page's real status.
+
+**Why.** Store images must show the actual product and must not include third-party content or trademarks (no real video sites).
+
+**Limit.** The floating window is an OS window and is captured by hand (STORE_LISTING.md).
+
+## D-015 · Minimum Chrome 119 (2026-11-27)
+
+**Decision.** Raised `minimum_chrome_version` from 116 to 119.
+
+**Why.** `scripting.registerContentScripts` with `matchOriginAsFallback` needs Chrome 119. On 116–118, registration would fail and the hover button would never appear on granted sites.
+
+## D-014 · Icons rendered by our own script, not @wxt-dev/auto-icons (2026-11-27)
+
+**Decision.** `scripts/generate-icons.mjs` (sharp) renders 16, 32 and 48 px full-bleed, and 128 px as 96 px artwork plus 16 px padding.
+
+**Why.** The Chrome Web Store image guidelines ask for padding on the 128 px icon, but small toolbar icons need to be full-bleed to stay legible. auto-icons renders one image for every size.
+
+## D-013 · Popup checks access for the page's exact origin (2026-11-27)
+
+**Decision.** The popup decides whether to offer "Allow hover button" by checking `permissions.contains` for `<scheme>://<host>/*` of the current page.
+
+**Why.** It used to check `*://host/*`, which returns false when only one scheme was granted, so it offered access the site already had.
+
 ## D-012 · No-gesture e2e path uses a 6 s deferral (2026-11-27)
 
 **Decision.** The test for the "user gesture required" fallback defers the call by 6 seconds.

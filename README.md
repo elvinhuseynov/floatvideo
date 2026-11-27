@@ -23,7 +23,7 @@ Planned: an enhanced floating player with custom controls (Document Picture-in-P
 
 ## Install locally (unpacked)
 
-Requirements: Node.js 22+, pnpm, and Google Chrome 116+.
+Requirements: Node.js 22+, pnpm, and Google Chrome 119+.
 
 ```bash
 pnpm install
@@ -40,19 +40,22 @@ After rebuilding, click the reload icon on the FloatVideo card in `chrome://exte
 
 ## Development
 
-| Command               | What it does                                                            |
-| --------------------- | ----------------------------------------------------------------------- |
-| `pnpm dev`            | Dev build with hot reload into `dist/chrome-mv3-dev` (load it unpacked) |
-| `pnpm build`          | Production build into `dist/chrome-mv3`                                 |
-| `pnpm zip`            | Production build + `dist/floatvideo-<version>-chrome.zip`               |
-| `pnpm typecheck`      | TypeScript (strict)                                                     |
-| `pnpm lint`           | ESLint                                                                  |
-| `pnpm format`         | Prettier                                                                |
-| `pnpm test`           | Unit tests (Vitest + happy-dom, mocked browser APIs)                    |
-| `pnpm test:e2e`       | Browser integration tests (Playwright Chromium with the extension)      |
-| `pnpm fixtures`       | Serves the test pages at http://127.0.0.1:4173                          |
-| `pnpm media:generate` | Regenerates the self-made test video                                    |
-| `pnpm verify`         | Everything above, in order (`scripts/verify.sh`)                        |
+| Command                  | What it does                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| `pnpm dev`               | Dev build with hot reload into `dist/chrome-mv3-dev` (load it unpacked)      |
+| `pnpm build`             | Production build into `dist/chrome-mv3`                                      |
+| `pnpm zip`               | Production build + `dist/floatvideo-<version>-chrome.zip`                    |
+| `pnpm typecheck`         | TypeScript (strict)                                                          |
+| `pnpm lint`              | ESLint                                                                       |
+| `pnpm format`            | Prettier                                                                     |
+| `pnpm test`              | Unit tests (Vitest + happy-dom, mocked browser APIs)                         |
+| `pnpm test:e2e`          | Browser integration tests (Playwright Chromium with the extension)           |
+| `pnpm fixtures`          | Serves the test pages at http://127.0.0.1:4173                               |
+| `pnpm media:generate`    | Regenerates the self-made test video                                         |
+| `pnpm verify`            | Everything above, in order (`scripts/verify.sh`)                             |
+| `pnpm perf`              | Leak and hover-cost check on local fixtures (`scripts/perf-check.mjs`)       |
+| `pnpm icons`             | Renders `public/icons/*.png` and the store promo tile from `assets/icon.svg` |
+| `pnpm store:screenshots` | Renders the store screenshots into `store/screenshots/`                      |
 
 Branded Google Chrome 137+ ignores `--load-extension`, so `pnpm dev` does not open a browser automatically. Load the dev build by hand. The browser tests use Playwright's own Chromium (`pnpm exec playwright install chromium`).
 

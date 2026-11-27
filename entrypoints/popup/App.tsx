@@ -55,8 +55,14 @@ export function App() {
     if (t.id === undefined) return;
     setStatus(await getTabStatus(t.id, t.url));
     if (isScriptableUrl(t.url)) {
-      const patterns = originPatternsForHost(hostOf(t.url));
-      setHasAccess(await browser.permissions.contains({ origins: patterns }).catch(() => false));
+      // Ask about this page's exact origin: that is what decides whether the
+      // registered content script runs here, whatever pattern was granted.
+      const { protocol, hostname } = new URL(t.url!);
+      setHasAccess(
+        await browser.permissions
+          .contains({ origins: [`${protocol}//${hostname}/*`] })
+          .catch(() => false),
+      );
     }
     setPipRecord(await new PipTabStore(browser.storage.session).get());
   }, []);

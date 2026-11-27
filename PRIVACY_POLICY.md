@@ -40,4 +40,4 @@ Changes to this policy will be published with the extension's source code and no
 
 ## Contact
 
-A contact or issue link will be added before public release.
+Questions about this policy: elvin.huseinov@outlook.com
