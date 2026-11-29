@@ -394,7 +394,9 @@ export class OverlayController {
   private readonly onFocusIn = (event: FocusEvent): void => {
     const el = event.composedPath?.()[0] ?? event.target;
     if (!(el instanceof this.win.Element) || this.host?.contains(el) || el === this.host) return;
-    this.focused = this.videoForFocusedElement(el);
+    // Only keyboard focus counts. A click (or a player focusing itself, as many do
+    // in full screen) would otherwise keep the button up until focus moves away.
+    this.focused = isKeyboardFocus(el) ? this.videoForFocusedElement(el) : null;
     this.scheduleUpdate();
   };
 
@@ -557,7 +559,7 @@ export class OverlayController {
       (this.focused && this.focused.isConnected ? this.focused : null) ??
       (this.settings.visibility === 'always' ? this.alwaysTarget : null);
 
-    if (!candidate || !this.settings.enabled) {
+    if (!candidate || !this.settings.enabled || this.hiddenForFullscreen()) {
       this.hideButton();
       return;
     }
@@ -675,6 +677,11 @@ export class OverlayController {
     return this.button?.hasAttribute('data-visible') ?? false;
   }
 
+  /** In full screen the whole screen is the video, so hovering alone would keep showing the button. */
+  private hiddenForFullscreen(): boolean {
+    return !this.settings.showInFullscreen && (this.doc.fullscreenElement ?? null) !== null;
+  }
+
   private buttonHasFocus(): boolean {
     // Focus inside a closed shadow root is visible on the host from outside.
     return this.host !== null && this.doc.activeElement === this.host && this.button !== null;
@@ -693,5 +700,14 @@ export class OverlayController {
     if (this.promptVideo === video) this.hidePrompt();
     if (this.target === video) this.hideButton();
     this.scheduleUpdate();
+  }
+}
+
+function isKeyboardFocus(el: Element): boolean {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    // Selector unsupported: keep the old behavior rather than hide keyboard access.
+    return true;
   }
 }

@@ -25,6 +25,8 @@ export interface OverlaySettings {
   /** 0.4 – 1 */
   opacity: number;
   animations: boolean;
+  /** Show the button while the page is in full screen (off by default: it gets in the way there). */
+  showInFullscreen: boolean;
 }
 
 export interface SiteSettings {
@@ -54,6 +56,7 @@ export const DEFAULT_SETTINGS: Settings = Object.freeze({
     size: 'medium',
     opacity: 1,
     animations: true,
+    showInFullscreen: false,
   }),
   sites: Object.freeze({}),
   onboardingCompleted: false,
@@ -113,6 +116,7 @@ export function normalizeSettings(raw: unknown): Settings {
       size: pickEnum(overlaySrc.size, OVERLAY_SIZES, d.overlay.size),
       opacity: clampOpacity(overlaySrc.opacity),
       animations: pickBool(overlaySrc.animations, d.overlay.animations),
+      showInFullscreen: pickBool(overlaySrc.showInFullscreen, d.overlay.showInFullscreen),
     },
     sites,
     onboardingCompleted: pickBool(src.onboardingCompleted, d.onboardingCompleted),

@@ -157,4 +157,76 @@ describe('OverlayController', () => {
     expect(ctx.overlay.currentTarget).toBeNull();
     expect(document.querySelector(HOST_TAG)).toBeNull();
   });
+
+  describe('full screen', () => {
+    function setFullscreen(el: Element | null) {
+      Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: el });
+      document.dispatchEvent(new Event('fullscreenchange'));
+    }
+
+    afterEach(() => {
+      Reflect.deleteProperty(document, 'fullscreenElement');
+    });
+
+    it('hides the button while the page is in full screen, and brings it back after', async () => {
+      const video = makeVideo({ rect: { left: 0, top: 0, width: 1280, height: 800 } });
+      ctx = setup();
+      pointer('pointermove', 600, 400);
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBe(video);
+
+      setFullscreen(video.parentElement);
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBeNull();
+      pointer('pointermove', 610, 410);
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBeNull();
+
+      setFullscreen(null);
+      pointer('pointermove', 620, 420);
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBe(video);
+    });
+
+    it('also stays hidden in full screen in "always" mode', async () => {
+      const video = makeVideo({ rect: { left: 0, top: 0, width: 1280, height: 800 } });
+      ctx = setup({ visibility: 'always' });
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBe(video);
+      setFullscreen(video);
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBeNull();
+    });
+
+    it('shows the button in full screen when the user turned that on', async () => {
+      const video = makeVideo({ rect: { left: 0, top: 0, width: 1280, height: 800 } });
+      ctx = setup({ showInFullscreen: true });
+      setFullscreen(video.parentElement);
+      pointer('pointermove', 600, 400);
+      await nextFrame();
+      expect(ctx.overlay.currentTarget).toBe(video);
+    });
+  });
+
+  it('does not keep the button up just because a click focused the player', async () => {
+    const video = makeVideo({ rect: { left: 0, top: 0, width: 640, height: 360 } });
+    const player = video;
+    player.tabIndex = 0;
+    ctx = setup();
+    vi.spyOn(player, 'matches').mockImplementation((sel: string) => sel !== ':focus-visible');
+    player.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));
+    await nextFrame();
+    expect(ctx.overlay.currentTarget).toBeNull();
+  });
+
+  it('shows the button for a player reached with the keyboard', async () => {
+    const video = makeVideo({ rect: { left: 0, top: 0, width: 640, height: 360 } });
+    const player = video;
+    player.tabIndex = 0;
+    ctx = setup();
+    vi.spyOn(player, 'matches').mockImplementation(() => true);
+    player.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));
+    await nextFrame();
+    expect(ctx.overlay.currentTarget).toBe(video);
+  });
 });

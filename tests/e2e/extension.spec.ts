@@ -159,6 +159,27 @@ test.describe('hover button', () => {
     await expect.poll(() => overlayState(page)).toBe('hidden');
   });
 
+  test('stays out of the way while the video is in full screen', async ({ page }) => {
+    await openFixture(page, 'single.html');
+    const video = page.locator('#main');
+    // A real click gives the page the user activation that full screen needs.
+    await page.mouse.click(5, 5);
+    await page.evaluate(() => document.querySelector('#main')!.parentElement!.requestFullscreen());
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement !== null)).toBe(true);
+
+    const vp = page.viewportSize()!;
+    for (let i = 0; i < 5; i++) await page.mouse.move(vp.width / 2 + i * 20, vp.height / 2);
+    await page.waitForTimeout(400);
+    expect(await overlayState(page)).toBe('hidden');
+
+    await page.evaluate(() => document.exitFullscreen());
+    await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
+    const box = (await video.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width / 2 + 10, box.y + box.height / 2);
+    await expect.poll(() => overlayState(page)).toBe('visible');
+  });
+
   test('works for a video inside an open shadow root', async ({ page }) => {
     await openFixture(page, 'shadow.html');
     const box = (await page.locator('#host').boundingBox())!;

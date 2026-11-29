@@ -10,6 +10,7 @@ All notable changes are listed here. The format follows Keep a Changelog, and th
 - Store screenshots and promo tile generated from a self-made demo page (`pnpm store:screenshots`, `pnpm icons`).
 - Performance check script (`pnpm perf`).
 - Clear messages when Chrome's site-access prompt is declined or fails, and when a pop-out fails.
+- The pop-out button hides while a video is in full screen. A new "Show in full screen" setting brings it back; the toolbar button and shortcut work either way.
 
 ### Changed
 
@@ -19,6 +20,7 @@ All notable changes are listed here. The format follows Keep a Changelog, and th
 
 ### Fixed
 
+- Clicking a player no longer keeps the pop-out button on screen until focus moved elsewhere; only keyboard focus keeps it up.
 - The popup could ask for site access that was already granted, when access had been granted with an exact scheme (for example `http://`).
 
 ## [0.1.0] - 2026-11-27 (development build, not published)

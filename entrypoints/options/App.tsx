@@ -327,6 +327,13 @@ export function App() {
             disabled={!settings.overlay.enabled}
             onChange={(animations) => setOverlay({ animations })}
           />
+          <Toggle
+            label="Show in full screen"
+            description="Off by default, so the button doesn't cover full-screen videos. The toolbar button and keyboard shortcut still work there."
+            checked={settings.overlay.showInFullscreen}
+            disabled={!settings.overlay.enabled}
+            onChange={(showInFullscreen) => setOverlay({ showInFullscreen })}
+          />
         </Section>
 
         <Section id="sites" title="Website access">

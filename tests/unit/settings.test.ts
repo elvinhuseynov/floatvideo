@@ -49,6 +49,7 @@ describe('normalizeSettings', () => {
         opacity: 7,
         visibility: 'always',
         animations: 'no',
+        showInFullscreen: 'yes',
       },
       sites: { 'WWW.Example.com': { enabled: false }, 'bad host!': { enabled: false }, 'x.com': 3 },
     });
@@ -58,7 +59,17 @@ describe('normalizeSettings', () => {
     expect(s.overlay.opacity).toBe(1);
     expect(s.overlay.visibility).toBe('always');
     expect(s.overlay.animations).toBe(true);
+    expect(s.overlay.showInFullscreen).toBe(false);
     expect(s.sites).toEqual({ 'example.com': { enabled: false } });
+  });
+
+  it('hides the button in full screen by default, and keeps a stored choice', () => {
+    expect(DEFAULT_SETTINGS.overlay.showInFullscreen).toBe(false);
+    // Settings saved by 0.1.0 have no such field: they get the default.
+    expect(normalizeSettings({ overlay: { size: 'large' } }).overlay.showInFullscreen).toBe(false);
+    expect(
+      normalizeSettings({ overlay: { showInFullscreen: true } }).overlay.showInFullscreen,
+    ).toBe(true);
   });
 
   it('clamps opacity to the supported range', () => {

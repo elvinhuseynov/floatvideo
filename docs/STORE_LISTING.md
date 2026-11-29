@@ -34,6 +34,7 @@ Copy and answers for the Chrome Web Store developer dashboard. Fields marked **T
 > • Picks the main video on pages with several videos, and skips muted background loops and thumbnails
 > • Works with videos that load later, inside embedded players, and on single-page sites
 > • Customize the button's position, size, opacity and visibility
+> • Stays out of the way in full screen (you can turn it back on)
 > • Turn FloatVideo off for any site with one click
 > • Keyboard shortcut you can change in Chrome's settings
 >
