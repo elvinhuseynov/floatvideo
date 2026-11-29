@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FloatVideo Privacy Policy</title>
+    <meta name="description" content="Privacy policy for the FloatVideo browser extension." />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: #1d1d22;
+        --muted: #5c5c6b;
+        --line: #e2e2ea;
+        --bg: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #e8e8ee;
+          --muted: #a0a0ae;
+          --line: #2c2c36;
+          --bg: #121216;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 24px 64px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 28px;
+      }
+      h2 {
+        margin: 32px 0 8px;
+        font-size: 19px;
+      }
+      .updated {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      code {
+        font-size: 0.92em;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>FloatVideo Privacy Policy</h1>
+      <p class="updated">Last updated: 2026-11-29</p>
+
+      <p>
+        FloatVideo is a free browser extension that lets you watch web videos in a floating
+        Picture-in-Picture window.
+      </p>
+
+      <h2>What FloatVideo collects</h2>
+      <p>
+        <strong>Nothing.</strong> FloatVideo has no analytics, telemetry, tracking, advertising,
+        accounts or servers.
+      </p>
+
+      <h2>What stays on your device</h2>
+      <p>
+        Your preferences (for example button position, size and opacity, and the sites where
+        FloatVideo is turned off) are saved in your browser's local extension storage
+        (<code>chrome.storage.local</code>). They are never sent anywhere. Uninstalling the
+        extension deletes them.
+      </p>
+      <p>
+        While a video is floating, FloatVideo remembers which tab it belongs to (in
+        <code>chrome.storage.session</code>, which is memory-only) so it can take you back to that
+        tab. This is cleared when the browser closes.
+      </p>
+
+      <h2>How FloatVideo uses website access</h2>
+      <ul>
+        <li>
+          FloatVideo looks for <code>&lt;video&gt;</code> elements on pages where you allowed it,
+          and only to show the pop-out button and to open Picture-in-Picture.
+        </li>
+        <li>
+          It does not read, store or send page content, browsing history, cookies or form data.
+        </li>
+        <li>
+          It does not download, upload, copy or re-encode videos. The video keeps playing from the
+          website as usual.
+        </li>
+        <li>
+          Website access is optional and controlled by you in the extension's settings and in
+          Chrome's own extension settings. You can remove it at any time.
+        </li>
+      </ul>
+
+      <h2>Permissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Save your preferences on your device.</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>
+              When you click the toolbar button or press the shortcut, temporarily access the
+              current tab to pop out its video.
+            </td>
+          </tr>
+          <tr>
+            <td><code>scripting</code></td>
+            <td>
+              Run FloatVideo's in-page script on sites you allowed, or on the current tab when you
+              ask.
+            </td>
+          </tr>
+          <tr>
+            <td>Optional site access</td>
+            <td>Show the hover pop-out button on the sites you choose.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Network requests</h2>
+      <p>
+        FloatVideo makes no network requests of its own. External links (for example "Support
+        development") only open when you click them.
+      </p>
+
+      <h2>Changes</h2>
+      <p>Changes to this policy will be published on this page, with the date above updated.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy:
+        <a href="mailto:elvin.huseinov@outlook.com">elvin.huseinov@outlook.com</a>
+      </p>
+    </main>
+  </body>
+</html>

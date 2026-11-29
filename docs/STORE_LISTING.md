@@ -93,7 +93,9 @@ The automated screenshots can't capture the floating window, because it belongs 
 - I do not use or transfer user data for purposes unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** **TODO (owner)**. The store needs a public URL. Options: publish `PRIVACY_POLICY.md` in a public GitHub repository (link to the file), or enable GitHub Pages. The policy's contact email is set (elvin.huseinov@outlook.com); use the same address as the listing's support email.
+**Privacy policy URL:** https://float-video.netlify.app/ (Netlify, serving `privacy-site/index.html`). Use elvin.huseinov@outlook.com as the listing's support email too.
+
+To update the policy: edit `privacy-site/index.html`, then drag the `privacy-site` folder onto the site's Deploys page in Netlify. Keep `privacy-site/index.html` and `PRIVACY_POLICY.md` in sync, and redeploy the page when the policy changes.
 
 ## Distribution tab
 
@@ -119,6 +121,6 @@ Publishing needs a Chrome Web Store developer account registered by the owner, w
 - [ ] `pnpm zip`, then load the unzipped package with "Load unpacked" for one last sanity check.
 - [ ] Optional: donation URL (and repository and bug-report links) set in `src/config/brand.ts`.
 - [x] Contact email added to `PRIVACY_POLICY.md`.
-- [ ] Privacy policy published at a public URL.
+- [x] Privacy policy published at a public URL (https://float-video.netlify.app/).
 - [ ] Screenshot 5 captured.
 - [ ] Listing text, permission justifications and privacy answers pasted from this file.

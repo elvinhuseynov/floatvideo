@@ -1,6 +1,6 @@
 # FloatVideo Privacy Policy
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-11-29_
 
 FloatVideo is a free browser extension that lets you watch web videos in a floating Picture-in-Picture window.
 
@@ -36,7 +36,7 @@ FloatVideo makes no network requests of its own. External links (for example "Su
 
 ## Changes
 
-Changes to this policy will be published with the extension's source code and noted in the changelog.
+Changes to this policy will be published at the same address as this policy, with the date above updated. The public copy is `privacy-site/index.html`; keep the two in sync.
 
 ## Contact
 
